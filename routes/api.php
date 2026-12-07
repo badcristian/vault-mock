@@ -9,6 +9,14 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
+Route::get('ping', fn () => response()->json([
+    'success' => true,
+    'data' => [
+            'name' => 'lala',
+            'id' => 123
+        ]
+    ]));
+
 Route::prefix('v1')->group(function () {
 
     //    {{vault_v1}}/auth/userpass/login/orchestuser
